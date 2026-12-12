@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-013734-E14A-HigherOrderGregoryAlternationThresholdBounds",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $\\ell$, define the Gregory coefficients of order $\\ell$ by the formal expansion\n$$\n\\left(\\frac{x}{\\log(1+x)}\\right)^\\ell\n=1+\\sum_{n\\ge 1} G_n^{(\\ell)} x^n .\n$$\nHere the quotient denotes the inverse of the series\n$$\n\\frac{\\log(1+x)}{x}=\\sum_{m\\ge 0}\\frac{(-1)^m}{m+1}x^m .\n$$\nLet $\\operatorname{Gr}(\\ell)$ be the least positive integer $N$ such that $(-1)^{n-1}G_n^{(\\ell)}>0$ for every integer $n\\ge N$.\n\nDetermine whether the following inequalities hold for every integer $\\ell\\ge 5$.\n$$\n0.47\\cdot 3^\\ell < \\operatorname{Gr}(\\ell) < 0.477\\cdot 3^\\ell .\n$$",
+          "title": "Bounds for the onset of strict sign alternation in higher-order Gregory coefficients",
+          "value": "The conjecture proposes two uniform constants for the ratio of the least alternation index to three raised to the order. The exact threshold at order five tests the proposed lower constant."
+        },
+        "zh": {
+          "statement": "对每个正整数 $\\ell$，由下列形式幂级数展开定义 $\\ell$ 阶格雷戈里系数。\n$$\n\\left(\\frac{x}{\\log(1+x)}\\right)^\\ell\n=1+\\sum_{n\\ge 1} G_n^{(\\ell)} x^n .\n$$\n其中 $x/\\log(1+x)$ 表示下列级数的形式乘法逆元。\n$$\n\\frac{\\log(1+x)}{x}=\\sum_{m\\ge 0}\\frac{(-1)^m}{m+1}x^m .\n$$\n记 $\\operatorname{Gr}(\\ell)$ 为满足下述条件的最小正整数 $N$。对每个整数 $n\\ge N$，都有 $(-1)^{n-1}G_n^{(\\ell)}>0$。\n\n判断下列不等式是否对每个整数 $\\ell\\ge 5$ 成立。\n$$\n0.47\\cdot 3^\\ell < \\operatorname{Gr}(\\ell) < 0.477\\cdot 3^\\ell .\n$$",
+          "title": "高阶格雷戈里系数严格符号交替起始下标的界",
+          "value": "猜想用两个常数为最小严格交替起始下标与三的阶数次幂之比给出统一的界。五阶的确切阈值可直接检验所提下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ce Xu",
+          "Jianqiang Zhao"
+        ],
+        "locator": "Section Six, Conjecture Six dot One, printed page thirteen.",
+        "path": "README.md",
+        "prior_credit": "Ce Xu and Jianqiang Zhao define the higher-order Gregory coefficients in Equation Two and prove existence of a positive threshold in Theorem Five dot One. Just before the conjecture they report that the exact threshold at order five is one hundred thirteen. This is below the proposed lower bound at order five and refutes the conjecture as stated.",
+        "revision": "15edac9aab07dbd21f72211bd1cf5063a020d6be",
+        "sha256": "bdb4009119fc4c1db58d024157966383d7b913190c519ee1e2e1ed7b3a2732ac"
+      },
+      "state": "preparing",
+      "target_digest": "1b4b751812041d8d03753c9236bccb2e58b39676bbe5efa413fc25be6ab0dd97"
+    }
+  }
 }
