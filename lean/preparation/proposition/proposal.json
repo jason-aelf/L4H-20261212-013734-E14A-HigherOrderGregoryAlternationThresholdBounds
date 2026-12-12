@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $\\ell$, define the Gregory coefficients of order $\\ell$ by the formal expansion\n$$\n\\left(\\frac{x}{\\log(1+x)}\\right)^\\ell\n=1+\\sum_{n\\ge 1} G_n^{(\\ell)} x^n .\n$$",
+      "id": "gregory-generating-series",
+      "lean_fragment": "  let gregory (order n : ℕ) : ℚ :=\n    PowerSeries.coeff n (normalizedLog⁻¹ ^ order)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here the quotient denotes the inverse of the series\n$$\n\\frac{\\log(1+x)}{x}=\\sum_{m\\ge 0}\\frac{(-1)^m}{m+1}x^m .\n$$",
+      "id": "normalized-logarithm-inverse",
+      "lean_fragment": "  let normalizedLog : PowerSeries ℚ :=\n    PowerSeries.mk fun n : ℕ => (-1 : ℚ) ^ n / ((n : ℚ) + 1)\n  let gregory (order n : ℕ) : ℚ :=\n    PowerSeries.coeff n (normalizedLog⁻¹ ^ order)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\operatorname{Gr}(\\ell)$ be the least positive integer $N$ such that $(-1)^{n-1}G_n^{(\\ell)}>0$ for every integer $n\\ge N$.",
+      "id": "least-positive-tail-threshold",
+      "lean_fragment": "    ∃ start : ℕ,\n      IsLeast {k : ℕ | 0 < k ∧\n        ∀ n : ℕ, k ≤ n → 0 < (-1 : ℚ) ^ (n - 1) * gregory order n} start ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine whether the following inequalities hold for every integer $\\ell\\ge 5$.\n$$\n0.47\\cdot 3^\\ell < \\operatorname{Gr}(\\ell) < 0.477\\cdot 3^\\ell .\n$$",
+      "id": "universal-order-cutoff",
+      "lean_fragment": "  ∀ order : ℕ, 5 ≤ order →\n    ∃ start : ℕ,\n      IsLeast {k : ℕ | 0 < k ∧\n        ∀ n : ℕ, k ≤ n → 0 < (-1 : ℚ) ^ (n - 1) * gregory order n} start ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine whether the following inequalities hold for every integer $\\ell\\ge 5$.\n$$\n0.47\\cdot 3^\\ell < \\operatorname{Gr}(\\ell) < 0.477\\cdot 3^\\ell .\n$$",
+      "id": "strict-two-sided-bounds",
+      "lean_fragment": "    ∃ start : ℕ,\n      IsLeast {k : ℕ | 0 < k ∧\n        ∀ n : ℕ, k ≤ n → 0 < (-1 : ℚ) ^ (n - 1) * gregory order n} start ∧\n      (47 / 100 : ℚ) * (3 : ℚ) ^ order < (start : ℚ) ∧\n      (start : ℚ) < (477 / 1000 : ℚ) * (3 : ℚ) ^ order",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-15edac9aab07dbd21f72211bd1cf5063a020d6be",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement records both strict bounds for every order from five onwards. It identifies the threshold as the least positive index from which every signed coefficient is positive.",
+      "credit": "Ce Xu and Jianqiang Zhao posed Conjecture Six point One and reported an exact fifth-order threshold of one hundred thirteen. Their reported value falls below the proposed lower bound and supplies a counterexample.",
+      "motivation": "The paper proves that the coefficients eventually alternate strictly at every positive order. The conjecture asks how the least index from which that pattern holds grows with the order.",
+      "statement": "For each positive integer $\\ell$, define the Gregory coefficients of order $\\ell$ by the formal expansion\n$$\n\\left(\\frac{x}{\\log(1+x)}\\right)^\\ell\n=1+\\sum_{n\\ge 1} G_n^{(\\ell)} x^n .\n$$\nHere the quotient denotes the inverse of the series\n$$\n\\frac{\\log(1+x)}{x}=\\sum_{m\\ge 0}\\frac{(-1)^m}{m+1}x^m .\n$$\nLet $\\operatorname{Gr}(\\ell)$ be the least positive integer $N$ such that $(-1)^{n-1}G_n^{(\\ell)}>0$ for every integer $n\\ge N$.\n\nDetermine whether the following inequalities hold for every integer $\\ell\\ge 5$.\n$$\n0.47\\cdot 3^\\ell < \\operatorname{Gr}(\\ell) < 0.477\\cdot 3^\\ell .\n$$",
+      "title": "Bounds for the onset of strict sign alternation in higher-order Gregory coefficients"
+    },
+    "zh": {
+      "contribution": "冻结命题保留从五阶起适用于每个整数阶数的两个严格界。阈值取使此后每个带符号系数都严格为正的最小正整数下标。",
+      "credit": "Ce Xu 与 Jianqiang Zhao 提出猜想六点一，并在同一页报告五阶的确切阈值为一百一十三。这个值低于猜想的下界，构成反例。",
+      "motivation": "论文证明每个正整数阶的格雷戈里系数最终严格交替。猜想进一步询问最小交替起始下标如何随阶数增长。",
+      "statement": "对每个正整数 $\\ell$，由下列形式幂级数展开定义 $\\ell$ 阶格雷戈里系数。\n$$\n\\left(\\frac{x}{\\log(1+x)}\\right)^\\ell\n=1+\\sum_{n\\ge 1} G_n^{(\\ell)} x^n .\n$$\n其中 $x/\\log(1+x)$ 表示下列级数的形式乘法逆元。\n$$\n\\frac{\\log(1+x)}{x}=\\sum_{m\\ge 0}\\frac{(-1)^m}{m+1}x^m .\n$$\n记 $\\operatorname{Gr}(\\ell)$ 为满足下述条件的最小正整数 $N$。对每个整数 $n\\ge N$，都有 $(-1)^{n-1}G_n^{(\\ell)}>0$。\n\n判断下列不等式是否对每个整数 $\\ell\\ge 5$ 成立。\n$$\n0.47\\cdot 3^\\ell < \\operatorname{Gr}(\\ell) < 0.477\\cdot 3^\\ell .\n$$",
+      "title": "高阶格雷戈里系数严格符号交替起始下标的界"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-013734-E14A-HigherOrderGregoryAlternationThresholdBounds",
+  "review_scope": {
+    "boundary_cases": "The constant term of the normalized logarithm is one. The tail includes its first index, order five is included and both bounds are strict.",
+    "correspondence": {
+      "conclusion": "The least positive feasible start is strictly above forty-seven hundredths times three to the order and strictly below four hundred seventy-seven thousandths times that power.",
+      "correspondence": "Formal rational coefficient extraction gives the Gregory coefficients. Least-element membership and ordering express the threshold, and rational comparisons reproduce both decimals.",
+      "definitions": "Equation Two and Theorems One point One and Five point One fix the series and sign convention. The paragraph after Table Two identifies the threshold by its exact value in computed cases.",
+      "hypotheses": "Orders are integers at least five. The feasible start is positive and the tail sign inequality applies to all integer indices at or above it.",
+      "reviewer": "site-review-ogoyuMk_kc9Ri4MMZVrKLsZbbVno8EWQQSboFNnxmas",
+      "scope": "The statements cover the entire original conjecture. The same-page fifth-order value answers it in the negative without restricting the frozen proposition to a particular order.",
+      "source_statement": "Section Six, Conjecture Six point One on printed page thirteen, poses the two-sided inequality for all integer orders at least five."
+    },
+    "dependencies": "The source uses Equation Two, Theorem Five point One and the bounds and exact values in Section Six. The frozen Lean proposition imports Mathlib for the rational series and order notation.",
+    "domains": "The order, start and tail indices are natural numbers with the indicated positive lower limits. Coefficients and bound comparisons are rational.",
+    "nonvacuity": "The cited eventual sign theorem ensures feasible starts for all eligible orders. A least start then exists by the well-ordering of the positive integers.",
+    "preparer": "site-publication-15edac9aab07dbd21f72211bd1cf5063a020d6be",
+    "reviewer": "site-review-ogoyuMk_kc9Ri4MMZVrKLsZbbVno8EWQQSboFNnxmas",
+    "source_sha256": "bdb4009119fc4c1db58d024157966383d7b913190c519ee1e2e1ed7b3a2732ac",
+    "target_digest": "1b4b751812041d8d03753c9236bccb2e58b39676bbe5efa413fc25be6ab0dd97"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ce Xu",
+      "Jianqiang Zhao"
+    ],
+    "locator": "Section Six, Conjecture Six dot One, printed page thirteen.",
+    "path": "README.md",
+    "prior_credit": "Ce Xu and Jianqiang Zhao define the higher-order Gregory coefficients in Equation Two and prove existence of a positive threshold in Theorem Five dot One. Just before the conjecture they report that the exact threshold at order five is one hundred thirteen. This is below the proposed lower bound at order five and refutes the conjecture as stated.",
+    "revision": "15edac9aab07dbd21f72211bd1cf5063a020d6be",
+    "sha256": "bdb4009119fc4c1db58d024157966383d7b913190c519ee1e2e1ed7b3a2732ac"
+  },
+  "source_digest": "bdb4009119fc4c1db58d024157966383d7b913190c519ee1e2e1ed7b3a2732ac",
+  "sources": {
+    "README.md": {
+      "sha256": "bdb4009119fc4c1db58d024157966383d7b913190c519ee1e2e1ed7b3a2732ac"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let normalizedLog : PowerSeries ℚ :=\n    PowerSeries.mk fun n : ℕ => (-1 : ℚ) ^ n / ((n : ℚ) + 1)\n  let gregory (order n : ℕ) : ℚ :=\n    PowerSeries.coeff n (normalizedLog⁻¹ ^ order)\n  ∀ order : ℕ, 5 ≤ order →\n    ∃ start : ℕ,\n      IsLeast {k : ℕ | 0 < k ∧\n        ∀ n : ℕ, k ≤ n → 0 < (-1 : ℚ) ^ (n - 1) * gregory order n} start ∧\n      (47 / 100 : ℚ) * (3 : ℚ) ^ order < (start : ℚ) ∧\n      (start : ℚ) < (477 / 1000 : ℚ) * (3 : ℚ) ^ order\n",
+    "state": "preparing",
+    "target_digest": "1b4b751812041d8d03753c9236bccb2e58b39676bbe5efa413fc25be6ab0dd97"
+  },
+  "target_id": "proposition"
+}

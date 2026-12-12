@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The normalized logarithm and its inverse have constant coefficient one, so the expansion starts with one before the positive indices.",
+      "clause": "gregory-generating-series",
+      "conclusion": "The coefficient extracted at index n is exactly the coefficient indexed by n in the source expansion.",
+      "definitions": "The reciprocal of the normalized logarithm raised to the specified order is the series whose coefficient is extracted.",
+      "dependencies": "The coefficient expression uses Mathlib formal power series, multiplicative inverse and natural powers over the rationals.",
+      "hypotheses": "The conjecture only evaluates this construction at orders at least five, which are positive.",
+      "nonvacuity": "The constant coefficient one makes the reciprocal well defined as a formal power series over the rationals.",
+      "quantifiers": "Equation Two defines the coefficients for each positive integer order and every positive coefficient index.",
+      "scope_and_credit": "Xu and Zhao give the expansion in Equation Two on printed page two of the fixed preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index zero gives coefficient one and every denominator is a positive successor.",
+      "clause": "normalized-logarithm-inverse",
+      "conclusion": "The formal reciprocal used to form the Gregory series inverts exactly the normalized logarithm displayed in the manuscript.",
+      "definitions": "Dividing the formal logarithm by its initial factor of x shifts its coefficients to the alternating signs divided by the successor of the index.",
+      "dependencies": "The normalization is the formal expansion of the logarithm occurring in the authors’ Equation Two.",
+      "hypotheses": "The construction uses rational coefficients and powers of a formal variable, with no analytic convergence hypothesis.",
+      "nonvacuity": "An invertible constant coefficient supplies a multiplicative inverse over the rationals.",
+      "quantifiers": "The normalized logarithm has one specified rational coefficient at every natural index, including zero.",
+      "scope_and_credit": "This expanded definition spells out the quotient in Xu and Zhao’s Equation Two and fixes the formal interpretation in Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sign test begins at a positive index, so the natural predecessor agrees with the exponent obtained by subtracting one.",
+      "clause": "least-positive-tail-threshold",
+      "conclusion": "The signed coefficient must be strictly positive, and the chosen start is both feasible and at most every feasible start.",
+      "definitions": "The least-element predicate requires membership in the set of feasible starts and comparison with every other feasible start.",
+      "dependencies": "The definition combines natural number order and rational comparison with the coefficients of Equation Two.",
+      "hypotheses": "Feasibility requires a strictly positive start and includes the endpoint when testing the signs.",
+      "nonvacuity": "Theorem One point One establishes eventual strict alternation at each positive order, and a nonempty set of positive integer starts has a least element.",
+      "quantifiers": "For each eligible order, there is a least positive start and the sign test ranges over every natural index at or above it.",
+      "scope_and_credit": "Theorem Five point One supplies existence, and the discussion after Table Two distinguishes the exact threshold from algorithmic upper bounds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order five is included by the weak inequality on the order, and orders below five carry no obligation.",
+      "clause": "universal-order-cutoff",
+      "conclusion": "Each eligible order has its own least positive feasible start to which both proposed inequalities apply.",
+      "definitions": "The numeric order is the same exponent used in the generating series and the powers of three in the bounds.",
+      "dependencies": "Natural number quantification covers all integers satisfying the positive lower cutoff of the original conjecture.",
+      "hypotheses": "The only restriction on the universally quantified order is that it is at least five.",
+      "nonvacuity": "There are eligible orders beginning at five, and the eventual sign theorem applies to every eligible order.",
+      "quantifiers": "The frozen proposition quantifies separately over every integer order at least five using natural numbers.",
+      "scope_and_credit": "Xu and Zhao explicitly ask whether the bounds hold for every order at least five in Conjecture Six point One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality with either bound fails the corresponding strict comparison, and the fifth order is within scope.",
+      "clause": "strict-two-sided-bounds",
+      "conclusion": "The lower bound uses forty-seven hundredths and the upper bound uses four hundred seventy-seven thousandths.",
+      "definitions": "Lean compares the rational cast of that least natural index with exact rational multiples of the same power of three.",
+      "dependencies": "Rational arithmetic represents the two terminating decimals exactly and preserves the comparison with the integer index.",
+      "hypotheses": "The order cutoff and the least-positive-tail property identify the index to which the two bounds apply.",
+      "nonvacuity": "The least start exists by eventual alternation. The reported fifth-order value of one hundred thirteen lies below the proposed lower bound of one hundred fourteen and twenty-one hundredths.",
+      "quantifiers": "Both strict bounds apply together to the least feasible start at each order at least five.",
+      "scope_and_credit": "The original conjecture is recorded in its stated direction. The nearby computation by Xu and Zhao supplies a counterexample to its universal lower bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bf4cddacd264f9ab2d6abd0b851c8047793f45c292997497b3e65d9b2e8b5f66",
+  "repository": "lean4human/L4H-20261212-013734-E14A-HigherOrderGregoryAlternationThresholdBounds",
+  "reviewer_operation": "site-review-ogoyuMk_kc9Ri4MMZVrKLsZbbVno8EWQQSboFNnxmas",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean declaration cover Equation Two, the formal normalization of the logarithm, the sign and inclusive tail condition of Theorem Five point One, the least positive threshold distinguished from upper bounds in Section Six, and both strict inequalities of Conjecture Six point One at every order from five onwards. Xu and Zhao’s same-page report that the fifth-order threshold is one hundred thirteen gives a counterexample to the lower bound and determines the direction of a prospective disproof.",
+  "source_digest": "bdb4009119fc4c1db58d024157966383d7b913190c519ee1e2e1ed7b3a2732ac",
+  "target_id": "proposition"
+}
